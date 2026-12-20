@@ -1,37 +1,10 @@
-
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import JSONResponse
-from langchain_core.prompts import PromptTemplate
-from langchain_groq import ChatGroq
-from langchain_core.output_parsers import StrOutputParser
-from dotenv import load_dotenv
-from pydantic import BaseModel, Field
+from config.configs import *
+from schemas import *
+from llm import prompt,parser,model,chain
 
 load_dotenv()
 
 app = FastAPI(title="ChatGroq API")
-
-# Input Schema
-class UserInput(BaseModel):
-    query: str = Field(..., min_length=1)
-
-# Prompt Template
-prompt = PromptTemplate(
-    template="Act as a helpful assistant. Respond to the following query:\n{query}",
-    input_variables=["query"]
-)
-
-# LLM
-model = ChatGroq(
-    model="openai/gpt-oss-20b",
-    temperature=0.3
-)
-
-# Output Parser
-parser = StrOutputParser()
-
-# LCEL Chain
-chain = prompt | model | parser
 
 
 @app.get("/")
