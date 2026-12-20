@@ -6,11 +6,21 @@ load_dotenv()
 
 app = FastAPI(title="ChatGroq API")
 
+model_version = "V.0.0"
+
 
 @app.get("/")
 def home():
     return {
         "message": "Welcome to ChatGroq API"
+    }
+
+@app.get("/health")
+def root():
+    return {
+        "message":"All OK",
+        "model_version":model_version
+
     }
 
 
